@@ -1,6 +1,4 @@
-import App from '@/App';
-
+import { Homepage } from '@/widgets/homepage';
 export default function HomePage() {
-  return <App />;
+  return <Homepage />;
 }
-

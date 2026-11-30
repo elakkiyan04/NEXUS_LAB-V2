@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import '../styles.css';
+import '@/shared/styles/globals.css';
+import { AppConfig } from '@/shared/config/AppConfig';
 
 export const metadata: Metadata = {
-  title: 'Nexus Lab — Strategy. Creativity. Growth.',
+  ...(AppConfig.siteUrl
+    ? { metadataBase: new URL(AppConfig.siteUrl), alternates: { canonical: '/' } }
+    : {}),
+  title: AppConfig.title,
   description:
     'Nexus Lab is a modern marketing agency connecting brand strategy, creative, performance marketing and digital experiences to move ambitious brands forward.',
   openGraph: {

@@ -1,15 +1,15 @@
+import { AppConfig } from '@/shared/config/AppConfig';
 import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '');
+  const siteUrl = AppConfig.siteUrl;
+  if (!siteUrl) return [];
 
   return [
     {
-      url: siteUrl ? `${siteUrl}/` : '/',
-      lastModified: new Date(),
+      url: `${siteUrl}/`,
       changeFrequency: 'monthly',
       priority: 1,
     },
   ];
 }
-
